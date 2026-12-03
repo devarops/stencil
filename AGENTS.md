@@ -41,8 +41,8 @@ section is the definition.
   files are the only files. The design's nine blocks are `planned`, each with no artifact yet.
 - There is no `pyproject.toml`, package, entrypoint, `Makefile`, `Dockerfile.dev`, `tests/`, `specs/`,
   or `DOCS.md`. Do not assume any command exists.
-- The directory is not a git repository yet, so the `sync-*` commands have no root and no history to
-  read.
+- The repository is initialized on `develop` with one root commit; the `sync-*` commands resolve the
+  root and read that single commit.
 - The intended stage boundaries and module map live in `DESIGN.md`; do not restate them here.
 
 ## Local workflow
