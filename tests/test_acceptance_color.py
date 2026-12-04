@@ -42,3 +42,33 @@ def test_red_input_uses_a_red_palette_layer(tmp_path: Path) -> None:
         and layer.get("fill") == palette[layer.get(f"{INKSCAPE}label") or layer.get("id")]
     ]
     assert matching, "no red palette layer"
+
+
+def test_blue_input_uses_a_blue_palette_layer(tmp_path: Path) -> None:
+    """Given: a small JPEG filled with blue at the input path
+    When: stencil runs with only the input path
+    Then: the SVG layer is named and filled with one of the palette's blue shades"""
+
+    # Given
+    image = tmp_path / "blue.jpg"
+    Image.new("RGB", (32, 32), (0, 0, 255)).save(image, format="JPEG")
+
+    # When
+    from stencil.cli import app
+
+    result = CliRunner().invoke(app, [str(image)])
+
+    # Then
+    assert result.exit_code == 0
+    palette = tomllib.loads(
+        files("stencil").joinpath("palette.toml").read_text(encoding="utf-8")
+    )["palette"]
+    blue_keys = {key for key in palette if key.startswith("blue-")}
+    root = ET.parse(tmp_path / "blue.svg").getroot()
+    matching = [
+        layer
+        for layer in root.findall(f"{SVG}g")
+        if (layer.get(f"{INKSCAPE}label") or layer.get("id")) in blue_keys
+        and layer.get("fill") == palette[layer.get(f"{INKSCAPE}label") or layer.get("id")]
+    ]
+    assert matching, "no blue palette layer"
