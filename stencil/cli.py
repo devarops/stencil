@@ -12,6 +12,13 @@ from stencil.svg import document
 app = typer.Typer()
 
 
+def require_force(output: Path, force: bool) -> None:
+    """Refuse to replace an existing output without force."""
+    if output.exists() and not force:
+        typer.echo(f"{output} already exists; use --force to replace it.", err=True)
+        raise typer.Exit(code=1)
+
+
 @app.command()
 def convert(
     input: Path,
@@ -19,9 +26,7 @@ def convert(
 ) -> None:
     """Write an SVG beside the input image."""
     output = input.with_suffix(".svg")
-    if output.exists() and not force:
-        typer.echo(f"{output} already exists; use --force to replace it.", err=True)
-        raise typer.Exit(code=1)
+    require_force(output, force)
 
     width, height = dimensions(input)
     output.write_text(document(width, height), encoding="utf-8")
