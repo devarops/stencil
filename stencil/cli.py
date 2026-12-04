@@ -7,9 +7,9 @@ from pathlib import Path
 import typer
 from PIL import Image
 
-app = typer.Typer()
+from stencil.svg import document
 
-SVG_NAMESPACE = "http://www.w3.org/2000/svg"
+app = typer.Typer()
 
 
 @app.command()
@@ -19,7 +19,4 @@ def convert(input: Path) -> None:
         width, height = image.size
 
     output = input.with_suffix(".svg")
-    output.write_text(
-        f'<svg xmlns="{SVG_NAMESPACE}" viewBox="0 0 {width} {height}"></svg>\n',
-        encoding="utf-8",
-    )
+    output.write_text(document(width, height), encoding="utf-8")
