@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 import typer
+from PIL import Image
 
-from stencil.cli import require_force
+from stencil.cli import layer, require_force
 
 
 def test_require_force_reports_the_output_on_stderr(
@@ -32,3 +33,11 @@ def test_require_force_allows_an_existing_output_with_force(tmp_path: Path) -> N
     output.write_text("<svg/>", encoding="utf-8")
 
     require_force(output, True)
+
+
+def test_layer_treats_the_red_ratio_boundary_as_black(tmp_path: Path) -> None:
+    """Red exactly one and a half times the other channels is not red-dominant."""
+    path = tmp_path / "boundary.png"
+    Image.new("RGB", (4, 4), color=(150, 100, 100)).save(path)
+
+    assert layer(path) == ("black", "#111111")
