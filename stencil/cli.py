@@ -31,7 +31,7 @@ def require_force(output: Path, force: bool) -> None:
 
 def output_path(input: Path, output: Path | None) -> Path:
     """Return the named output or the input path with an SVG suffix."""
-    return output or input.with_suffix(".svg")
+    return {None: input.with_suffix(".svg")}.get(output, output)
 
 
 def layer(input: Path) -> tuple[str, str]:
