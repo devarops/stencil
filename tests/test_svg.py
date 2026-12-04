@@ -18,3 +18,10 @@ def test_document_defaults_the_layer_fill_to_111111() -> None:
     svg = document(4, 3)
 
     assert 'fill="#111111"' in svg
+
+
+def test_document_draws_the_path_at_the_image_dimensions() -> None:
+    """The path spans the given width and height."""
+    svg = document(4, 3)
+
+    assert 'd="M0,0 L4,0 L4,3 L0,3 Z"' in svg
