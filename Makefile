@@ -1,4 +1,4 @@
-.PHONY: acceptance tests
+.PHONY: acceptance approve print print-check review tests
 
 # The unit suite stays separate from the BDD acceptance tests.
 # Until the mutation phase adds the lower-level tests, the unit suite is empty
@@ -8,3 +8,15 @@ tests:
 
 acceptance:
 	pytest --verbose tests/test_acceptance_*.py
+
+print:
+	python3 tests/printer/print.py
+
+print-check:
+	python3 tests/printer/print.py --check
+
+review:
+	python3 tests/printer/review.py
+
+approve:
+	python3 tests/printer/approve.py
