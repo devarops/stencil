@@ -34,8 +34,9 @@ Run the phases in order and never start the next one.
    baseline with `📝`. No change is a no-op.
 5. **Mutation** (`/local-mutate`): add lower-level tests until no mutant survives in the changed
    modules; commit each kill with `👾🧪`. Tests only.
-6. **Refactor** (`/local-refactor`): refactor without changing behavior; commit `♻️🧪`. No mutation
-   re-run.
+6. **Refactor** (`/local-refactor`): apply one safe, behavior-preserving refactoring; commit
+   `♻️🧪`. Repeat the phase until no safe, CRAP-reducing refactoring remains; then the item is done.
+   No mutation re-run.
 
 ## State checks
 
@@ -58,7 +59,8 @@ improvise.
 - Production changes only in Green and Refactor. Tests change only in Red, Fail, Mutation, and
   Refactor. Approved artifacts change only in Approve.
 - Mutation never changes production or the approved artifact.
-- The item ends after Refactor with every suite green and the approved bytes unchanged.
+- The item ends after the final Refactor pass, when no safe, CRAP-reducing refactoring remains, with
+  every suite green and the approved bytes unchanged.
 
 ## Approval
 
@@ -86,8 +88,8 @@ improvise.
 
 ## Commits
 
-- Use `🛑🧪`, `✅🧪`, `📝 Approve print baseline:`, `👾🧪`, and `♻️🧪`. `📌🧪` is for a test that pins
-  behavior without a Red/Green. No Conventional Commits prefixes.
+- Use `🛑🧪`, `✅🧪`, `📝 Approve print baseline:`, `👾🧪`, and `♻️🧪`. No Conventional Commits
+  prefixes.
 - Stage only the phase's files. Report the commit hash and `git revert <hash>`.
 - Do not stage `received/`, `review.html`, or the review JSON.
 

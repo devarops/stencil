@@ -50,8 +50,7 @@ section is the definition.
 `.opencode/local-loop.md` is the shared rulebook; the `local-*` commands implement Red, Fail, Green,
 Approve, Mutation, and Refactor. The queue is the skipped tests in `tests/test_acceptance_*.py`; there
 are no specs and no completeness gate. One item is in play, each command validates its state, and no
-command starts the next phase. Commit subjects use `🛑🧪`, `✅🧪`, `📝`, `👾🧪`, and `♻️🧪`; `📌🧪`
-is for a test that pins behavior without a Red/Green.
+command starts the next phase. Commit subjects use `🛑🧪`, `✅🧪`, `📝`, `👾🧪`, and `♻️🧪`.
 
 ## Working
 
