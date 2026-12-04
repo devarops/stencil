@@ -14,7 +14,7 @@ app = typer.Typer()
 
 def should_refuse(output: Path, force: bool) -> bool:
     """Return whether the output exists and force is absent."""
-    return output.exists() and not force
+    return all((output.exists(), not force))
 
 
 def refuse(output: Path) -> None:
