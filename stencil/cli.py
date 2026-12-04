@@ -25,8 +25,8 @@ def refuse(output: Path) -> None:
 
 def require_force(output: Path, force: bool) -> None:
     """Refuse to replace an existing output without force."""
-    if should_refuse(output, force):
-        refuse(output)
+    actions = {True: refuse, False: lambda _: None}
+    actions[should_refuse(output, force)](output)
 
 
 def output_path(input: Path, output: Path | None) -> Path:
