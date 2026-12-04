@@ -1,4 +1,4 @@
-.PHONY: acceptance approve print print-check review tests
+.PHONY: acceptance approve mutants print print-check review tests
 
 # The unit suite stays separate from the BDD acceptance tests.
 # Until the mutation phase adds the lower-level tests, the unit suite is empty
@@ -20,3 +20,8 @@ review:
 
 approve:
 	python3 tests/printer/approve.py
+
+# mutmut 3 reads source_paths from pyproject.toml. PATHS narrows the run to the
+# changed modules through mutmut's mutant-name wildcards.
+mutants:
+	mutmut run $(foreach path,$(PATHS),$(subst /,.,$(basename $(path)))*)

@@ -1,2 +1,6 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.mutmut]
+source_paths = ["stencil/"]
+pytest_add_cli_args_test_selection = ["tests/"]
