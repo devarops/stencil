@@ -29,12 +29,6 @@ def require_force(output: Path, force: bool) -> None:
         refuse(output)
 
 
-LAYER_BY_RED_DOMINANCE = {
-    False: ("black", "#111111"),
-    True: ("red-medium", "#d9483f"),
-}
-
-
 def output_path(input: Path, output: Path | None) -> Path:
     """Return the named output or the input path with an SVG suffix."""
     return output or input.with_suffix(".svg")
@@ -43,7 +37,11 @@ def output_path(input: Path, output: Path | None) -> Path:
 def layer(input: Path) -> tuple[str, str]:
     """Return the palette layer key and fill for the image."""
     red, green, blue = mean_color(input)
-    return LAYER_BY_RED_DOMINANCE[red > 1.5 * max(green, blue)]
+    if red > 1.5 * max(green, blue):
+        return ("red-medium", "#d9483f")
+    if blue > 1.5 * max(red, green):
+        return ("blue-medium", "#4a7fb5")
+    return ("black", "#111111")
 
 
 @app.command()
