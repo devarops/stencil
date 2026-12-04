@@ -3,8 +3,16 @@
 from __future__ import annotations
 
 SVG_NAMESPACE = "http://www.w3.org/2000/svg"
+INKSCAPE_NAMESPACE = "http://www.inkscape.org/namespaces/inkscape"
 
 
 def document(width: int, height: int) -> str:
     """Return the SVG document for one image size."""
-    return f'<svg xmlns="{SVG_NAMESPACE}" viewBox="0 0 {width} {height}"></svg>\n'
+    path = f"M0,0 L{width},0 L{width},{height} L0,{height} Z"
+    return (
+        f'<svg xmlns="{SVG_NAMESPACE}" xmlns:inkscape="{INKSCAPE_NAMESPACE}" '
+        f'viewBox="0 0 {width} {height}">'
+        f'<g inkscape:groupmode="layer" inkscape:label="black" id="black" fill="#111111">'
+        f'<path id="shape-1" d="{path}" fill-rule="evenodd"/>'
+        f"</g></svg>\n"
+    )
