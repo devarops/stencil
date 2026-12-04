@@ -41,3 +41,11 @@ def test_layer_treats_the_red_ratio_boundary_as_black(tmp_path: Path) -> None:
     Image.new("RGB", (4, 4), color=(150, 100, 100)).save(path)
 
     assert layer(path) == ("black", "#111111")
+
+
+def test_layer_selects_red_above_the_ratio_threshold(tmp_path: Path) -> None:
+    """Mean red twice the other channels is red-dominant."""
+    path = tmp_path / "red.png"
+    Image.new("RGB", (4, 4), color=(200, 100, 100)).save(path)
+
+    assert layer(path) == ("red-medium", "#d9483f")
