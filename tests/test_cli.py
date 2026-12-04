@@ -24,3 +24,11 @@ def test_require_force_reports_the_output_on_stderr(
     assert exit_info.value.exit_code == 1
     assert str(output) in captured.err
     assert "--force" in captured.err
+
+
+def test_require_force_allows_an_existing_output_with_force(tmp_path: Path) -> None:
+    """Force permits replacing an existing output."""
+    output = tmp_path / "in.svg"
+    output.write_text("<svg/>", encoding="utf-8")
+
+    require_force(output, True)
