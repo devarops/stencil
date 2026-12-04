@@ -1,4 +1,4 @@
-.PHONY: acceptance approve mutants print print-check review tests
+.PHONY: acceptance approve coverage crap mutants print print-check review tests
 
 # The unit suite stays separate from the BDD acceptance tests.
 # Until the mutation phase adds the lower-level tests, the unit suite is empty
@@ -8,6 +8,14 @@ tests:
 
 acceptance:
 	pytest --verbose tests/test_acceptance_*.py
+
+coverage:
+	coverage run --source=stencil -m pytest -q tests
+	coverage json --pretty-print -o coverage.json
+	coverage report --show-missing
+
+crap:
+	python3 src/check_crap.py
 
 print:
 	python3 tests/printer/print.py

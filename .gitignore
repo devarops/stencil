@@ -3,5 +3,7 @@ __pycache__/
 *.egg-info/
 .mutmut-cache
 mutants/
+.coverage
+coverage.json
 tests/printer/received/
 tests/printer/review.html
