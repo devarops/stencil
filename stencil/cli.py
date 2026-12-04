@@ -17,11 +17,16 @@ def should_refuse(output: Path, force: bool) -> bool:
     return output.exists() and not force
 
 
+def refuse(output: Path) -> None:
+    """Report that the output exists and stop."""
+    typer.echo(f"{output} already exists; use --force to replace it.", err=True)
+    raise typer.Exit(code=1)
+
+
 def require_force(output: Path, force: bool) -> None:
     """Refuse to replace an existing output without force."""
     if should_refuse(output, force):
-        typer.echo(f"{output} already exists; use --force to replace it.", err=True)
-        raise typer.Exit(code=1)
+        refuse(output)
 
 
 @app.command()
