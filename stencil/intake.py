@@ -17,4 +17,4 @@ def mean_color(path: Path) -> tuple[int, int, int]:
     """Return the mean RGB color of the image at the path."""
     with Image.open(path) as image:
         mean = ImageStat.Stat(image.convert("RGB")).mean
-    return tuple(round(channel) for channel in mean)
+    return tuple(map(round, mean))
