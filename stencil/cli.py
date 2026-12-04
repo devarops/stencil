@@ -37,11 +37,15 @@ def output_path(input: Path, output: Path | None) -> Path:
 def layer(input: Path) -> tuple[str, str]:
     """Return the palette layer key and fill for the image."""
     red, green, blue = mean_color(input)
-    if red > 1.5 * max(green, blue):
-        return ("red-medium", "#d9483f")
-    if blue > 1.5 * max(red, green):
-        return ("blue-medium", "#4a7fb5")
-    return ("black", "#111111")
+    dominant = (
+        red > 1.5 * max(green, blue),
+        blue > 1.5 * max(red, green),
+    )
+    layers = {
+        (True, False): ("red-medium", "#d9483f"),
+        (False, True): ("blue-medium", "#4a7fb5"),
+    }
+    return layers.get(dominant, ("black", "#111111"))
 
 
 @app.command()
