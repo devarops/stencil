@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from stencil.intake import dimensions
+from stencil.intake import dimensions, mean_color
 from stencil.svg import document
 
 app = typer.Typer()
@@ -34,6 +34,14 @@ def output_path(input: Path, output: Path | None) -> Path:
     return output or input.with_suffix(".svg")
 
 
+def layer(input: Path) -> tuple[str, str]:
+    """Return the palette layer key and fill for the image."""
+    red, green, blue = mean_color(input)
+    if red > 1.5 * max(green, blue):
+        return "red-medium", "#d9483f"
+    return "black", "#111111"
+
+
 @app.command()
 def convert(
     input: Path,
@@ -45,4 +53,5 @@ def convert(
     require_force(output, force)
 
     width, height = dimensions(input)
-    output.write_text(document(width, height), encoding="utf-8")
+    key, fill = layer(input)
+    output.write_text(document(width, height, key, fill), encoding="utf-8")
