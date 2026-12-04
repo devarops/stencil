@@ -29,6 +29,11 @@ def require_force(output: Path, force: bool) -> None:
         refuse(output)
 
 
+def output_path(input: Path, output: Path | None) -> Path:
+    """Return the named output or the input path with an SVG suffix."""
+    return output or input.with_suffix(".svg")
+
+
 @app.command()
 def convert(
     input: Path,
@@ -36,7 +41,7 @@ def convert(
     force: bool = typer.Option(False, "--force", help="Replace an existing output."),
 ) -> None:
     """Write an SVG beside the input image, or at the named output."""
-    output = output or input.with_suffix(".svg")
+    output = output_path(input, output)
     require_force(output, force)
 
     width, height = dimensions(input)
