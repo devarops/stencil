@@ -13,9 +13,15 @@ app = typer.Typer()
 
 
 @app.command()
-def convert(input: Path) -> None:
+def convert(
+    input: Path,
+    force: bool = typer.Option(False, "--force", help="Replace an existing output."),
+) -> None:
     """Write an SVG beside the input image."""
-    width, height = dimensions(input)
-
     output = input.with_suffix(".svg")
+    if output.exists() and not force:
+        typer.echo(f"{output} already exists; use --force to replace it.", err=True)
+        raise typer.Exit(code=1)
+
+    width, height = dimensions(input)
     output.write_text(document(width, height), encoding="utf-8")
